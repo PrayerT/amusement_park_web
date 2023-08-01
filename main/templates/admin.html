@@ -4,26 +4,65 @@
 <html>
 <head>
     <title>Admin Page</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- 添加这个元标签以正确缩放页面 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="{% static 'css/admin.css' %}">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-
     <div id="tab-contents">
         <div id="users" class="tab-content">
             <div class="function-bar">
                 <input type="text" id="searchBox" placeholder="搜索">
                 <img src="{% static 'res/search.png' %}" id="searchBtn">
-                <img src="{% static 'res/add.png' %}" id="newBtn">
+                <img src="{% static 'res/add.png' %}" id="newBtn" onclick="openModal()">
                 <img src="{% static 'res/reset.png' %}" id="refreshBtn">
             </div>
+
+            <!-- 模态框 -->
+            <div id="myModal" class="modal">
+                <div class="modal-content" style="background-color: rgba(255, 255, 255, 0.5);">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="position:absolute; right:10px; top:10px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <form method="POST" action="" onsubmit="event.preventDefault(); createUser();" class="pt-5">
+                        <div class="form-group row">
+                            <label for="lname" class="col-sm-2 col-form-label">姓：</label>
+                            <div class="col-sm-10">
+                                <input type="text" id="lname" name="last_name" class="form-control" style="background-color: rgba(255, 255, 255, 0.3);">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-2 col-form-label">性别：</label>
+                            <div class="col-sm-10 d-flex align-items-center">
+                                <input type="radio" id="male" name="gender" value="male">
+                                <label for="male" class="mr-2">男</label>
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">女</label>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="phone" class="col-sm-2 col-form-label">手机号：</label>
+                            <div class="col-sm-10">
+                                <input type="tel" id="phone" name="username" class="form-control" style="background-color: rgba(255, 255, 255, 0.3);">
+                            </div>
+                        </div>
+                        {% csrf_token %}
+                        <div class="form-group row">
+                            <div class="col-sm-12 text-center">
+                                <button type="submit" class="btn btn-primary">确认</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
             <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
                             <th>序号</th>
                             <th>姓名</th>
-                            <th colspan="2">用户名</th>
+                            <th colspan="2">手机号</th>
                             <th colspan="2">上次登陆时间</th>
                             <th colspan="2">余额</th>
                             <th>删除</th>
@@ -35,11 +74,11 @@
                         {% for user in users %}
                         <tr>
                             <td>{{ forloop.counter }}</td>
-                            <td>{{ user.first_name }} {{ user.gender }}</td>
+                            <td>{{ user.last_name }} {% if user.userprofile.gender == 'male' %}先生{% else %}女士{% endif %}</td>
                             <td colspan="2">{{ user.username }}</td>
                             <td colspan="2">{% if user.last_login %}{{ user.last_login|date:"Y M d, D H:i:s" }}{% else %}未登录过{% endif %}</td>
-                            <td colspan="2">{{ user.balance }}元</td>
-                            <td><img src="{% static 'res/delate.png' %}" class="deleteBtn"></td>
+                            <td colspan="2">{{ user.userprofile.balance }}元</td>                            
+                            <td><img src="{% static 'res/delate.png' %}" class="deleteBtn" onclick="deleteUser('{{ user.username }}')"></td>
                             <td><img src="{% static 'res/reset.png' %}" class="resetBtn"></td>
                         </tr>
                         {% endfor %}
@@ -47,8 +86,7 @@
                 </table>
             </div>
         </div>
-            <div id="mine" class="tab-content" style="display: none;">
-             <!-- 我的页面内容 -->
+        <div id="mine" class="tab-content" style="display: none;">
             <h1>欢迎，{{ user.username }}！</h1>
             <p>最后登录时间：{{ user.last_login }}</p>
             <button onclick="location.href='{% url 'logout' %}'">注销登录</button>
