@@ -1,0 +1,60 @@
+.moveImage {
+    transform: translateX(42.85vw) translateY(-50%);
+    transition: transform 1s ease-out;
+}
+
+.fullWidth {
+    width: 100%;
+    transition: width 1s ease-out;
+}
+
+.hide {
+    width: 0;
+    opacity: 0;
+    transition: width 1s ease-out, opacity 1s ease-out;
+}
+
+@keyframes moveToMiddle {
+    0% {
+        left: 25%; /* 根据实际的初始位置调整，这里假设是页面宽度的1/4处 */
+    }
+    100% {
+        left: 50%;
+    }
+}
+
+.moveToMiddle {
+    position: absolute;
+    animation: moveToMiddle 1s forwards;
+    transform: translateX(-50%);
+}
+
+.moveImageToLeft {
+    transform: translateX(-57.15vw) translateY(-50%);
+    transition: transform 1s ease-out;
+}
+
+@keyframes moveToLeftMiddle {
+    0% {
+        left: 75%;
+    }
+    100% {
+        left: 50%;
+    }
+}
+
+.moveToLeftMiddle {
+    position: absolute;
+    animation: moveToLeftMiddle 1s forwards;
+    transform: translateX(-50%);
+}
+
+.hidden {
+    display: none;
+    transition: opacity 0.5s ease;
+}
+
+.show {
+    display: block;
+    opacity: 1;
+}

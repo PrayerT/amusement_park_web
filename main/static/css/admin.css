@@ -1,0 +1,51 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    background: url('../res/amusement_park.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    overflow: auto;
+}
+
+#tab-contents {
+    flex-grow: 1;
+    padding: 20px;
+    overflow: auto;
+    background-color: rgba(255, 255, 255, 0.5); /* 50% 透明的白色 */
+    border-radius: 15px; /* 创建圆角矩形 */
+    margin: 5px; /* 页面边距为 5px */
+    text-align: center; /* 内容水平居中 */
+}
+
+#tab-contents .table-wrapper table {
+    width: 90%;
+    margin: auto; /* 如果你想要让表格居中，可以添加这行代码 */
+}
+
+#bottom-navigation {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;  /* 这将使 navigation 保持在固定位置 */
+    bottom: 0;  /* 这将使 navigation 保持在底部 */
+    width: 100%;  /* 这将使 navigation 填满整个宽度 */
+    height: 60px;
+    background: #ffffff;
+    box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#bottom-navigation .nav-item {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+#searchBtn, #newBtn, #refreshBtn, .deleteBtn, .resetBtn {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
