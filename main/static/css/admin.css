@@ -72,3 +72,12 @@ body {
     width: 80%; 
   }
   
+  #searchBox{
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    border: 0;
+  }
+
+  #searchBox:focus {
+    outline: none;
+}

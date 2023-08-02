@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
+from django.contrib.auth.hashers import make_password
 
 # 假设你的管理员用户名如下
 ADMIN_USERNAME = 'prayer'
@@ -34,13 +35,20 @@ def function_page(request):
     else:
         return redirect('login')
 
-# 更新管理员视图
+def get_all_non_admin_users():
+    return User.objects.select_related('userprofile').exclude(username=ADMIN_USERNAME).all()
+
 def admin_view(request):
     if request.user.is_authenticated and request.user.username == ADMIN_USERNAME:
-        users = User.objects.select_related('userprofile').exclude(username=ADMIN_USERNAME).all()
+        users = get_all_non_admin_users()
         return render(request, 'admin.html', {'users': users})
     else:
         return redirect('login')
+
+def get_all_users(request):
+    users = get_all_non_admin_users()
+    users_list = list(users.values('username', 'last_name', 'last_login', 'userprofile__gender', 'userprofile__balance'))
+    return JsonResponse({'success': True, 'users': users_list})
 
 def logout_view(request):
     logout(request)
@@ -72,11 +80,30 @@ def create_user(request):
     else:
         return JsonResponse({'error': 'Invalid request method.'})
 
-
-
 @require_POST
 def delete_user(request):
     data = json.loads(request.body)
     username = data.get('username')
     User.objects.filter(username=username).delete()
     return JsonResponse({'message': 'User deleted successfully.'})
+
+def search_user(request):
+    search_text = request.GET.get('q', None)
+    if search_text:
+        users = User.objects.filter(username__icontains=search_text).exclude(username='prayer').values('last_name', 'username', 'last_login', 'userprofile__gender', 'userprofile__balance')
+        return JsonResponse(list(users), safe=False)
+    else:
+        return JsonResponse({'error': 'No search text provided.'})
+
+@csrf_exempt
+def reset_password(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        username = data.get('username')
+        try:
+            user = User.objects.get(username=username)
+            user.password = make_password('123456')  # Reset password to '123456'
+            user.save()
+            return JsonResponse({'message': 'Password reset successfully.'}, status=200)
+        except User.DoesNotExist:
+            return JsonResponse({'error': 'User does not exist.'}, status=400)

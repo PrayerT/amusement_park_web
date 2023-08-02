@@ -3,10 +3,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Page</title>
+    <title>游乐场后台</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'res/logo.png' %}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="{% static 'css/admin.css' %}">
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 <body>
     <div id="tab-contents">
@@ -79,7 +81,7 @@
                             <td colspan="2">{% if user.last_login %}{{ user.last_login|date:"Y M d, D H:i:s" }}{% else %}未登录过{% endif %}</td>
                             <td colspan="2">{{ user.userprofile.balance }}元</td>                            
                             <td><img src="{% static 'res/delate.png' %}" class="deleteBtn" onclick="deleteUser('{{ user.username }}')"></td>
-                            <td><img src="{% static 'res/reset.png' %}" class="resetBtn"></td>
+                            <td><img src="{% static 'res/reset.png' %}" class="resetBtn" onclick="resetPassword('{{ user.username }}')"></td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -87,9 +89,9 @@
             </div>
         </div>
         <div id="mine" class="tab-content" style="display: none;">
-            <h1>欢迎，{{ user.username }}！</h1>
+            <h1>欢迎，{{ user.last_name }} {% if user.userprofile.gender == 'male' %}先生{% else %}女士{% endif %}！</h1>
             <p>最后登录时间：{{ user.last_login }}</p>
-            <button onclick="location.href='{% url 'logout' %}'">注销登录</button>
+            <button class="btn btn-primary" onclick="location.href='{% url 'logout' %}'">注销登录</button>
         </div>
     </div>
 
@@ -98,6 +100,10 @@
         <a href="#mine" class="nav-item">我的</a>
     </div>
 
+    <script type="text/javascript">
+        var deleteImgUrl = "{% static 'res/delate.png' %}";
+        var resetImgUrl = "{% static 'res/reset.png' %}";
+    </script>
     <script src="{% static 'js/admin.js' %}"></script>
 </body>
 </html>
