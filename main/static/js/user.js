@@ -24,9 +24,9 @@ window.onload = function() {
     });
 
     // 从后端获取当前登录用户的数据，并使用这些数据来更新用户详细信息
-    fetchCurrentUser().then(user => {
-        updateUserDetails(user);
-    });
+    // fetchCurrentUser().then(user => {
+    //     updateUserDetails(user);
+    // });
 }
 
 
@@ -53,19 +53,19 @@ function updateUserDetails(user) {
     }
 }
 
-function fetchCurrentUser(searchText) {
-    return fetch(`/search_user?q=${searchText}`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Network response was not ok");
-            }
-            return response.json();
-        })
-        .then(data => {
-            // 这里的data就是你从后端得到的用户数据
-            if(data.error) {
-                throw new Error(data.error);
-            }
-            return data;
-        });
-}
+// function fetchCurrentUser(searchText) {
+//     return fetch(`/search_user?q=${searchText}`)
+//         .then(response => {
+//             if (!response.ok) {
+//                 throw new Error("Network response was not ok");
+//             }
+//             return response.json();
+//         })
+//         .then(data => {
+//             // 这里的data就是你从后端得到的用户数据
+//             if(data.error) {
+//                 throw new Error(data.error);
+//             }
+//             return data;
+//         });
+// }
