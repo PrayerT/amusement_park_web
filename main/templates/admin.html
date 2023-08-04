@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>游乐场后台</title>
+    <title>游乐园后台</title>
     <link rel="shortcut icon" type="image/png" href="{% static 'res/logo.png' %}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="{% static 'css/admin.css' %}">
@@ -64,9 +64,14 @@
                         <tr>
                             <th>序号</th>
                             <th>姓名</th>
-                            <th colspan="2">手机号</th>
-                            <th colspan="2">上次登陆时间</th>
-                            <th colspan="2">余额</th>
+                            <th>手机号</th>
+                            <th>上次登陆时间</th>
+                            <th>注册时间</th>
+                            <th>余额</th>
+                            <th>用户等级</th>
+                            <th>已完成成就</th>
+                            <th>拥有的道具</th>
+                            <th>金币数量</th>
                             <th>删除</th>
                             <th>重置密码</th>
                         </tr>
@@ -77,9 +82,14 @@
                         <tr>
                             <td>{{ forloop.counter }}</td>
                             <td>{{ user.last_name }} {% if user.userprofile.gender == 'male' %}先生{% else %}女士{% endif %}</td>
-                            <td colspan="2">{{ user.username }}</td>
-                            <td colspan="2">{% if user.last_login %}{{ user.last_login|date:"Y M d, D H:i:s" }}{% else %}未登录过{% endif %}</td>
-                            <td colspan="2">{{ user.userprofile.balance }}元</td>                            
+                            <td>{{ user.username }}</td>
+                            <td>{% if user.last_login %}{{ user.last_login|date:"Y M d, D H:i:s" }}{% else %}未登录过{% endif %}</td>
+                            <td>{{ user.date_joined|date:"Y M d, D H:i:s" }}</td>
+                            <td>{{ user.userprofile.balance }}</td>
+                            <td>{{ user.userprofile.user_level }}</td>
+                            <td>{{ user.userprofile.completed_achievements }}</td>
+                            <td>{{ user.userprofile.owned_items }}</td>
+                            <td>{{ user.userprofile.gold_coins }}</td>
                             <td><img src="{% static 'res/delate.png' %}" class="deleteBtn" onclick="deleteUser('{{ user.username }}')"></td>
                             <td><img src="{% static 'res/reset.png' %}" class="resetBtn" onclick="resetPassword('{{ user.username }}')"></td>
                         </tr>

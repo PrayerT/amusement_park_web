@@ -22,16 +22,16 @@ def login_view(request):
             if username == ADMIN_USERNAME:
                 return redirect('admin_page')  # 请替换为你的管理员页面的URL名称
             else:
-                return redirect('function_page') # 请替换为你的功能页面的URL名称
+                return redirect('user_page') # 请替换为你的功能页面的URL名称
         else:
             # Invalid login
             return render(request, 'index.html', {'error': '无效的用户名或密码'})
     else:
         return render(request, 'index.html')
 
-def function_page(request):
+def user_page(request):
     if request.user.is_authenticated:
-        return render(request, 'function.html')  # 请替换为你的功能页面的HTML文件名
+        return render(request, 'user.html')  # 请替换为你的功能页面的HTML文件名
     else:
         return redirect('login')
 
@@ -47,7 +47,8 @@ def admin_view(request):
 
 def get_all_users(request):
     users = get_all_non_admin_users()
-    users_list = list(users.values('username', 'last_name', 'last_login', 'userprofile__gender', 'userprofile__balance'))
+    users_list = list(users.values('username', 'last_name', 'last_login', 'userprofile__gender', 'userprofile__balance', 
+        'userprofile__user_level', 'userprofile__completed_achievements', 'userprofile__owned_items', 'userprofile__gold_coins'))
     return JsonResponse({'success': True, 'users': users_list})
 
 def logout_view(request):
@@ -69,11 +70,23 @@ def create_user(request):
             user = User.objects.create_user(username=username, password=password, last_name=last_name)
             user.save()
 
-            profile, created = UserProfile.objects.get_or_create(user=user, defaults={'gender': gender, 'balance': 0})
+            profile, created = UserProfile.objects.get_or_create(user=user, 
+                defaults={
+                    'gender': gender, 
+                    'balance': 0, 
+                    'user_level': 0, 
+                    'completed_achievements': 0,
+                    'owned_items': 0,
+                    'gold_coins': 0
+                })
             if not created:
                 # 如果 UserProfile 已经存在，更新它
                 profile.gender = gender
                 profile.balance = 0
+                profile.user_level = 0
+                profile.completed_achievements = 0
+                profile.owned_items = 0
+                profile.gold_coins = 0
                 profile.save()
 
             return JsonResponse({'message': 'User created successfully.'})
@@ -90,7 +103,10 @@ def delete_user(request):
 def search_user(request):
     search_text = request.GET.get('q', None)
     if search_text:
-        users = User.objects.filter(username__icontains=search_text).exclude(username='prayer').values('last_name', 'username', 'last_login', 'userprofile__gender', 'userprofile__balance')
+        users = User.objects.filter(username__icontains=search_text).exclude(username='prayer').values(
+            'last_name', 'username', 'last_login', 'userprofile__gender', 'userprofile__balance',
+            'userprofile__user_level', 'userprofile__completed_achievements', 'userprofile__owned_items', 'userprofile__gold_coins'
+        )
         return JsonResponse(list(users), safe=False)
     else:
         return JsonResponse({'error': 'No search text provided.'})
@@ -107,3 +123,6 @@ def reset_password(request):
             return JsonResponse({'message': 'Password reset successfully.'}, status=200)
         except User.DoesNotExist:
             return JsonResponse({'error': 'User does not exist.'}, status=400)
+
+def user_detail(request):
+    return render(request, 'user_detail.html', {'user': request.user})

@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>User Interface</title>
+    <link rel="shortcut icon" type="image/png" href="{% static 'res/logo.png' %}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/user.css' %}">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <div class="navigation">
+        <a href="#details" class="nav-item">详情</a>
+        <a href="#my" class="nav-item">我的</a>
+    </div>
+
+    <div id="tab-contents">
+    <div class="content">
+        <div class="tab-content" id="details">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>注册时间：</td>
+                        <td>{{ user.date_joined }}</td>
+                    </tr>
+                    <tr>
+                        <td>余额：</td>
+                        <td>{{ user.userprofile.balance }}元</td>
+                    </tr>
+                    <tr>
+                        <td>用户等级：</td>
+                        <td>{{ user.userprofile.user_level }}</td>
+                    </tr>
+                    <tr>
+                        <td>已完成成就：</td>
+                        <td>{{ user.userprofile.completed_achievements }}</td>
+                    </tr>
+                    <tr>
+                        <td>拥有的道具：</td>
+                        <td>{{ user.userprofile.owned_items }}</td>
+                    </tr>
+                    <tr>
+                        <td>金币数量：</td>
+                        <td>{{ user.userprofile.gold_coins }}</td>
+                    </tr>
+                </tbody>
+            </table>            
+        </div>
+    </div>   
+        <div class="tab-content" id="my" style="display: none;">
+            <h1>欢迎，{{ user.last_name }} {% if user.userprofile.gender == 'male' %}先生{% else %}女士{% endif %}！</h1>
+            <p>最后登录时间：{{ user.last_login }}</p>
+            <button class="btn btn-primary" onclick="location.href='{% url 'logout' %}'">注销登录</button>
+        </div>
+    </div>
+</div> 
+    <script src="{% static 'js/user.js' %}"></script>
+</body>
+</html>

@@ -80,7 +80,11 @@ function createUser() {
         username: phone,
         gender: gender,
         balance: 0,
-        password: '123456'
+        password: '123456',
+        user_level: 0,   //新添加的字段
+        completed_achievements: 0,
+        owned_items: 0,
+        gold_coins: 0
     };
 
     fetch('/create_user/', {
@@ -138,11 +142,16 @@ function updateTable(users) {
         row.innerHTML = `
             <td>${i + 1}</td>
             <td>${user.last_name} ${user.userprofile__gender == 'male' ? '先生' : '女士'}</td>
-            <td colspan="2">${user.username}</td>
-            <td colspan="2">${user.last_login ? new Date(user.last_login).toLocaleString() : '未登录过'}</td>
-            <td colspan="2">${user.userprofile__balance}元</td>
-            <td><img src="${deleteImgUrl}" class="deleteBtn" onclick="deleteUser('${user.user__username}')"></td>
-            <td><img src="${resetImgUrl}" class="resetBtn"></td>
+            <td>${user.username}</td>
+            <td>${user.last_login ? new Date(user.last_login).toLocaleString() : '未登录过'}</td>
+            <td>${new Date(user.date_joined).toLocaleString()}</td>
+            <td>${user.userprofile__balance}元</td>
+            <td>${user.userprofile__user_level}</td>
+            <td>${user.userprofile__completed_achievements}</td>
+            <td>${user.userprofile__owned_items}</td>
+            <td>${user.userprofile__gold_coins}</td>
+            <td><img src="${deleteImgUrl}" class="deleteBtn" onclick="deleteUser('${user.username}')"></td>
+            <td><img src="${resetImgUrl}" class="resetBtn" onclick="resetPassword('${user.username}')"></td>
         `;
         table.appendChild(row);
     }

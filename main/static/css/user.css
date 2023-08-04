@@ -1,0 +1,52 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    background: url('../res/amusement_park.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    overflow: auto;
+}
+
+#tab-contents {
+    flex-grow: 1;
+    padding: 20px;
+    overflow: auto;
+    background-color: rgba(255, 255, 255, 0.5); /* 50% 透明的白色 */
+    border-radius: 15px; /* 创建圆角矩形 */
+    margin: 5px; /* 页面边距为 5px */
+    text-align: center; /* 内容水平居中 */
+}
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background-color: #f8f9fa;
+}
+
+.nav-item {
+    padding: 20px 0;
+    text-decoration: none;
+    color: #333;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+}
